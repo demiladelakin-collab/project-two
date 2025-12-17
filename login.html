@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in — DAVEvent...</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+        <h2>Log in</h2>
+        <p class="lead">Log in to continue.</p>
+        <form id="logInForm" class="auth-form" novalidate>
+            <label>Email
+            <input type="email" name="email" placeholder="enter your email address" required>
+            </label>
+            <label>Password
+            <input type="password" name="password" placeholder="" required>
+            </label>
+            <div class="auth-actions">
+            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            <button class="btn primary" type="submit">Log in</button>
+            </div>
+        </form>
+        </div>
+    </div>
+    </body>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  import { getFirestore, collection } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCglpKyhL1TSplDKCebKWiTvONADX81peg",
+    authDomain: "dav-eventhub-97ea6.firebaseapp.com",
+    projectId: "dav-eventhub-97ea6",
+    storageBucket: "dav-eventhub-97ea6.firebasestorage.app",
+    messagingSenderId: "122171817448",
+    appId: "1:122171817448:web:59b818824b935901db785d"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  const auth = getAuth();
+
+  const db = getFirestore();
+  const userColRef = collection(db, "users");
+
+    const logInForm = document.getElementById("logInForm");
+
+  logInForm.addEventListener("submit", async(e)=>{
+    e.preventDefault();
+
+    let email = logInForm.email.value;
+    let password = logInForm.password.value;
+
+    try {
+        const userResponse = await signInWithEmailAndPassword(auth, email, password);
+
+        alert('login successful')
+
+        window.location.href = './index.html'
+
+
+
+    } catch (error) {
+        console.log(error.message);
+        if(error.message === 'Firebase: Error (auth/invalid-credential).'){
+            alert(`Invalid email or password`);
+        } else {
+            alert('Login failed. Please try again.');
+        }
+        
+    }
+
+
+  })
+</script>
+</html>

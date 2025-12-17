@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events — Sample</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+        <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="#" class="logo">DAV EVENTHUB</a>
+        </div>
+        <div class="search-wrap">
+          <input id="search" class="search" type="search" placeholder="Search events, venues, or cities">
+        </div>
+        <nav class="nav">
+          <button id="menuToggle" class="menu-toggle" aria-expanded="false">☰</button>
+          <ul class="nav-list">
+            <li><a href="create-event.html">Create Event</a></li>
+            <li><a href="#">Help</a></li>
+            <li><a href="login.html">Log in</a></li>
+            <li><a class="btn primary" href="signup.html">Sign up</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div>
+            <h1>Discover live events near you</h1>
+            <p class="lead">Find concerts, classes, conferences and more — all in one place.</p>
+            <div class="hero-actions">
+              <a class="btn large" href="#events">Browse Events</a>
+              <a class="btn ghost" href="create-event.html">Create an Event</a>
+            </div>
+          </div>
+          <div class="hero-illustration" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <div class="container layout">
+        <aside class="filters">
+          <h3>Filters</h3>
+          <label class="filter-label">Category
+            <select id="category">
+              <option value="all">All</option>
+              <option value="music">Music</option>
+              <option value="tech">Tech</option>
+              <option value="food">Food & Drink</option>
+            </select>
+          </label>
+          <label class="filter-label">Price
+            <select id="price">
+              <option value="all">All</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <div class="small-note">Tip: use the search above to filter by name or city.</div>
+        </aside>
+
+      </div>
+        <section id="events" class="events">
+          <div class="events-grid" id="eventsGrid">
+            <!-- Sample event card -->
+            <article class="card" data-title="Summer Beats Festival" data-category="music" data-price="paid">
+              <div class="card-media"></div>
+              <div class="card-body">
+                <div class="card-date">Aug 23 · 7:00 PM</div>
+                <h4 class="card-title">Summer Beats Festival</h4>
+                <div class="card-meta">Riverside Park — New York, NY</div>
+              </div>
+              <div class="card-footer">
+                <div class="price">$45</div>
+                <a class="btn" href="#">Tickets</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Intro to React Workshop" data-category="tech" data-price="paid">
+              <div class="card-media tech"></div>
+              <div class="card-body">
+                <div class="card-date">Sep 10 · 10:00 AM</div>
+                <h4 class="card-title">Intro to React Workshop</h4>
+                <div class="card-meta">Innovation Hub — San Francisco, CA</div>
+              </div>
+              <div class="card-footer">
+                <div class="price">$99</div>
+                <a class="btn" href="#">Tickets</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Farmers Market Brunch" data-category="food" data-price="free">
+              <div class="card-media food"></div>
+              <div class="card-body">
+                <div class="card-date">Weekly · Sat 9:00 AM</div>
+                <h4 class="card-title">Farmers Market Brunch</h4>
+                <div class="card-meta">Old Town Square — Portland, OR</div>
+              </div>
+              <div class="card-footer">
+                <div class="price">Free</div>
+                <a class="btn" href="#">Details</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Indie Nights: Local Bands" data-category="music" data-price="paid">
+              <div class="card-media indie"></div>
+              <div class="card-body">
+                <div class="card-date">Oct 5 · 8:30 PM</div>
+                <h4 class="card-title">Indie Nights: Local Bands</h4>
+                <div class="card-meta">The Loft — Austin, TX</div>
+              </div>
+              <div class="card-footer">
+                <div class="price">$20</div>
+                <a class="btn" href="#">Tickets</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-links"><a href="#">Terms</a> · <a href="#">Privacy</a></div>
+      </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+  </body>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCglpKyhL1TSplDKCebKWiTvONADX81peg",
+    authDomain: "dav-eventhub-97ea6.firebaseapp.com",
+    projectId: "dav-eventhub-97ea6",
+    storageBucket: "dav-eventhub-97ea6.firebasestorage.app",
+    messagingSenderId: "122171817448",
+    appId: "1:122171817448:web:59b818824b935901db785d"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  
+  const db = getFirestore(app);
+  console.log(db);
+
+  const colRef = collection(db, 'octblog');
+  console.log(colRef);
+
+  const blogs = [];
+
+
+  async function getAllBlogs(){
+    try {
+        const querySnapShot = await getDocs(colRef);
+        console.log(querySnapShot);
+
+        querySnapShot.forEach((doc)=>{
+            const data = {id: doc.id, ...doc.data()}
+            console.log(data);
+
+            blogs.push(data);
+            console.log(blogs);
+            
+        });
+
+        displayAllBlogs()
+        
+        
+    } catch (error) {
+        console.log(error);
+        
+    }
+  };
+
+
+  function displayAllBlogs(){
+    let display = document.getElementById('display');
+    blogs.forEach((blog)=>{
+        display.innerHTML += `
+            <div class="events-grid" >
+              <article class="card" data-title="Christmas Eve Special" data-category="music" data-price="paid">
+                 <div class="card-media"><img src="${blog.image}" alt="" style="width:400px"></div>
+                 <div class="card-date"><p>${blog.date . time}</p></div>
+                <h4 class="card-title">${blog.title}</h4>
+                 <p>${blog.location}</p>
+                
+                
+            </div>        
+        
+        
+        
+        `
+    })
+  }
+
+  getAllBlogs()
+  
+  
+  
+
+ 
+
+</script>
+</html>
